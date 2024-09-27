@@ -14,7 +14,7 @@ Coverpoints DV Un-privileged Basic:  2
 
 | Extension | Subset | Instruction| Covergroup | Coverpoint     | Coverpoint Description | Coverpoint Level  |
 | ----------| ------ | ---------- | ---------- | -------------- | ---------------------- | ----------------- |
-| XPULPV2C              |     RVXPULPV2C |     cv.elw |   cv_elw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| XPULPV2C              |     RVXPULPV2C |     cv.elw | xpulpv2c_cv_elw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic

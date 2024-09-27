@@ -1,0 +1,105 @@
+RV64VP,Vectors,1.0
+xlen,64
+""
+Extension,Subset,Instruction,Description,Covergroup,Coverpoint,Coverpoint Description,Coverage Level,Pass/Fail Criteria,Test Type,Coverage Method
+RV64VP,,vcompress.vm,Compress Elements,rv64vp_vcompress_vm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vfmv.f.s,Floating-Point Scalar Move,rv64vp_vfmv_f_s_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_fd,FD register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vfmv.s.f,Floating-Point Scalar Move,rv64vp_vfmv_s_f_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_fs1,FS1 register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vfslide1down.vf,Slide (Move) Elements Down in a Register Group,rv64vp_vfslide1down_vf_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_fs1,FS1 register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vfslide1up.vf,Slide (Move) Elements Up in a Register Group,rv64vp_vfslide1up_vf_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_fs1,FS1 register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vmv.s.x,Scalar Move,rv64vp_vmv_s_x_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1_sign,RS1 (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vmv.x.s,Scalar Move,rv64vp_vmv_x_s_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rd,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rd_sign,RD (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vmv1r.v,Whole Vector Register Move,rv64vp_vmv1r_v_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vmv2r.v,Whole Vector Register Move,rv64vp_vmv2r_v_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vmv4r.v,Whole Vector Register Move,rv64vp_vmv4r_v_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vmv8r.v,Whole Vector Register Move,rv64vp_vmv8r_v_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vrgather.vi,Gather vector elements,rv64vp_vrgather_vi_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vrgather.vv,Gather vector elements,rv64vp_vrgather_vv_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vrgather.vx,Gather vector elements,rv64vp_vrgather_vx_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1_sign,RS1 (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vrgatherei16.vv,Gather vector elements,rv64vp_vrgatherei16_vv_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vslide1down.vx,Slide (Move) Elements Down in a Register Group,rv64vp_vslide1down_vx_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1_sign,RS1 (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vslide1up.vx,Slide (Move) Elements Up in a Register Group,rv64vp_vslide1up_vx_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1_sign,RS1 (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vslidedown.vi,Slide (Move) Elements Down in a Register Group,rv64vp_vslidedown_vi_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vslidedown.vx,Slide (Move) Elements Down in a Register Group,rv64vp_vslidedown_vx_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1_sign,RS1 (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vslideup.vi,Slide (Move) Elements Up in a Register Group,rv64vp_vslideup_vi_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64VP,,vslideup.vx,Slide (Move) Elements Up in a Register Group,rv64vp_vslideup_vx_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs1_sign,RS1 (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage

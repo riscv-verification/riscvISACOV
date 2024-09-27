@@ -1,23 +1,24 @@
-//  
-// Copyright (c) 2024 Imperas Software Ltd., www.imperas.com  
-//   
-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0  
-//  
-// Licensed under the Apache License, Version 2.0 (the "License");  
-// you may not use this file except in compliance with the License.  
-// You may obtain a copy of the License at  
-//  
-//   http://www.apache.org/licenses/LICENSE-2.0  
-//  
-// Unless required by applicable law or agreed to in writing, software  
-// distributed under the License is distributed on an "AS IS" BASIS,  
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,  
-// either express or implied.  
-//  
-// See the License for the specific language governing permissions and  
-// limitations under the License.  
-//  
-//  
+//
+// Copyright (c) 2005-2024 Imperas Software Ltd., www.imperas.com
+//
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+// either express or implied.
+//
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// 
+
      
 class RISCV_instruction
     #(
@@ -336,6 +337,48 @@ class RISCV_instruction
         endcase
     endfunction
 
+    function vdr_name_t get_vdr_reg (string key);
+        case (key)
+                "v0": return v0;
+            "v1": return v1;
+            "v2": return v2;
+            "v3": return v3;
+            "v4": return v4;
+            "v5": return v5;
+            "v6": return v6;
+            "v7": return v7;
+            "v8": return v8;
+            "v9": return v9;
+            "v10": return v10;
+            "v11": return v11;
+            "v12": return v12;
+            "v13": return v13;
+            "v14": return v14;
+            "v15": return v15;
+            "v16": return v16;
+            "v17": return v17;
+            "v18": return v18;
+            "v19": return v19;
+            "v20": return v20;
+            "v21": return v21;
+            "v22": return v22;
+            "v23": return v23;
+            "v24": return v24;
+            "v25": return v25;
+            "v26": return v26;
+            "v27": return v27;
+            "v28": return v28;
+            "v29": return v29;
+            "v30": return v30;
+            "v31": return v31;
+            default: begin
+                $display("ERROR: SystemVerilog Functional Coverage: get_vdr_reg(%0s) not found vdr", key);
+                $finish(-1);
+            end
+        endcase
+    endfunction
+
+
     function int get_csr_addr(int hart, string s);
         return rvviRefCsrIndex(hart, s);
     endfunction
@@ -437,6 +480,37 @@ class RISCV_instruction
         else begin
             current.fs3_val = prev.f_wdata[get_fpr_num(ops[offset].key)];
         end
+    endfunction
+
+    virtual function void add_vd(int offset);
+        current.has_vd = 1;
+        current.vd = ops[offset].key;
+        current.vd_val = current.v_wdata[get_vdr_num(ops[offset].key)];
+        current.vd_val_pre = prev.v_wdata[get_vdr_num(ops[offset].key)];
+    endfunction
+
+    virtual function void add_vs1(int offset);
+        current.has_vs1 = 1;
+        current.vs1 = ops[offset].key;
+        current.vs1_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
+    endfunction
+
+    virtual function void add_vs2(int offset);
+        current.has_vs2 = 1;
+        current.vs2 = ops[offset].key;
+        current.vs2_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
+    endfunction
+
+    virtual function void add_vs3(int offset);
+        current.has_vs3 = 1;
+        current.vs3 = ops[offset].key;
+        current.vs3_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
+    endfunction
+
+    virtual function void add_vm(int offset);
+        current.has_vm = 1;
+        current.vm = ops[offset].key;
+        current.vm_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
     endfunction
 
 endclass

@@ -1,23 +1,24 @@
-//  
-// Copyright (c) 2024 Imperas Software Ltd., www.imperas.com  
-//   
-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0  
-//  
-// Licensed under the Apache License, Version 2.0 (the "License");  
-// you may not use this file except in compliance with the License.  
-// You may obtain a copy of the License at  
-//  
-//   http://www.apache.org/licenses/LICENSE-2.0  
-//  
-// Unless required by applicable law or agreed to in writing, software  
-// distributed under the License is distributed on an "AS IS" BASIS,  
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,  
-// either express or implied.  
-//  
-// See the License for the specific language governing permissions and  
-// limitations under the License.  
-//  
-//  
+//
+// Copyright (c) 2005-2024 Imperas Software Ltd., www.imperas.com
+//
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+// either express or implied.
+//
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// 
+
  
 `define NUM_REGS 32
 
@@ -29,6 +30,7 @@
       string inst_name = get_inst_name(trap, hart, issue, disass);
       riscvTraceData #(ILEN, XLEN, FLEN, VLEN) rvviData;
       bit [(`NUM_REGS-1):0] mask, wb;
+      bit [4096:0] csr_mask;
       int idx;
 
       // Load initial prev values to use for checking register values during first (sampled) instruction
@@ -119,8 +121,20 @@
           end
       end
 
-      rvviData.csr = this.rvvi.csr[hart][issue];
+      // csr values in rvvi are only valid when csr_wb is set.  Copy values into
+      // rvviData when set, such that csr will give current value for any csr.
+
       rvviData.csr_wb = this.rvvi.csr_wb[hart][issue];
+      // Update changed values
+      if (rvviData.csr_wb != 'b0) begin
+        for (idx=0; idx<4096; idx++) begin
+            csr_mask = 1<<idx;
+            if ((csr_mask & rvviData.csr_wb) != 'b0) begin
+                rvviData.csr[idx] = this.rvvi.csr[hart][issue][idx];
+            end
+        end
+      end  
+
       rvviData.lrsc_cancel = this.rvvi.lrsc_cancel[hart][issue];
       rvviData.disass = disass;
       rvviData.inst_name = inst_name;

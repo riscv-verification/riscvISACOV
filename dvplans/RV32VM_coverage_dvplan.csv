@@ -1,0 +1,73 @@
+RV32VM,Vectors,1.0
+xlen,32
+""
+Extension,Subset,Instruction,Description,Covergroup,Coverpoint,Coverpoint Description,Coverage Level,Pass/Fail Criteria,Test Type,Coverage Method
+RV32VM,,vcpop.m,Vector mask population count,rv32vm_vcpop_m_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rd,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rd_sign,RD (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vfirst.m,Find First set mask bit,rv32vm_vfirst_m_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rd,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rd_sign,RD (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vid.v,Write Element Index,rv32vm_vid_v_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,viota.m,Vector IOTA sum,rv32vm_viota_m_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmand.mm,Mask register AND,rv32vm_vmand_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmandn.mm,Mask register AND NOT,rv32vm_vmandn_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmnand.mm,Mask Register NAND,rv32vm_vmnand_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmnor.mm,Mask Register NOR,rv32vm_vmnor_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmor.mm,Mask Register OR,rv32vm_vmor_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmorn.mm,Mask Register OR NOT,rv32vm_vmorn_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmsbf.m,Set Before First Mask Bit,rv32vm_vmsbf_m_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmsif.m,Mask Set Including-First bit,rv32vm_vmsif_m_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmsof.m,Mask Set Only First bit,rv32vm_vmsof_m_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmxnor.mm,Mask Register XNOR,rv32vm_vmxnor_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV32VM,,vmxor.mm,Mask Register XOR,rv32vm_vmxor_mm_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vd,VD(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs2,VS2(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_vs1,VS1(VECTOR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage

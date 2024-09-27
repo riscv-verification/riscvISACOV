@@ -2,7 +2,7 @@ RV64ZCB,Zcb Code Size Reduction extension for simple code-size saving instructio
 xlen,64
 ""
 Extension,Subset,Instruction,Description,Covergroup,Coverpoint,Coverpoint Description,Coverage Level,Pass/Fail Criteria,Test Type,Coverage Method
-RV64ZCB,Zcb,c.lbu,"load unsigned byte, 16-bit encoding",c_lbu_cg,,,,,,
+RV64ZCB,Zcb,c.lbu,"load unsigned byte, 16-bit encoding",rv64zcb_c_lbu_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -10,8 +10,8 @@ RV64ZCB,Zcb,c.lbu,"load unsigned byte, 16-bit encoding",c_lbu_cg,,,,,,
 ,,,,,cp_rs1p_toggle,RS1P Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p_maxvals,RS1P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-,,,,,cmp_rdp_rs1p,Compare register assignment,DV Un-privileged Basic,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCB,Zcb,c.lh,"load signed halfword, 16-bit encoding",c_lh_cg,,,,,,
+,,,,,cmp_rd_rs1,Compare register assignment,DV Un-privileged Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,Zcb,c.lh,"load signed halfword, 16-bit encoding",rv64zcb_c_lh_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -19,8 +19,8 @@ RV64ZCB,Zcb,c.lh,"load signed halfword, 16-bit encoding",c_lh_cg,,,,,,
 ,,,,,cp_rs1p_toggle,RS1P Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p_maxvals,RS1P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-,,,,,cmp_rdp_rs1p,Compare register assignment,DV Un-privileged Basic,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCB,Zcb,c.lhu,"load unsigned halfword, 16-bit encoding",c_lhu_cg,,,,,,
+,,,,,cmp_rd_rs1,Compare register assignment,DV Un-privileged Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,Zcb,c.lhu,"load unsigned halfword, 16-bit encoding",rv64zcb_c_lhu_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -28,13 +28,21 @@ RV64ZCB,Zcb,c.lhu,"load unsigned halfword, 16-bit encoding",c_lhu_cg,,,,,,
 ,,,,,cp_rs1p_toggle,RS1P Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p_maxvals,RS1P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-,,,,,cmp_rdp_rs1p,Compare register assignment,DV Un-privileged Basic,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCB,Zcb,c.not,"Bitwise not, 16-bit encoding",c_not_cg,,,,,,
+,,,,,cmp_rd_rs1,Compare register assignment,DV Un-privileged Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,"Zcb,ZcbZmul",c.mul,"Multiply, 16-bit encoding",rv64zcb_c_mul_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs2p,RS2 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_toggle,RDP Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs2p_toggle,RS2P Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rs2p_maxvals,RS2P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,Zcb,c.not,"Bitwise not, 16-bit encoding",rv64zcb_c_not_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp_toggle,RDP Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCB,Zcb,c.sb,"store byte, 16-bit encoding",c_sb_cg,,,,,,
+RV64ZCB,Zcb,c.sb,"store byte, 16-bit encoding",rv64zcb_c_sb_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs2p,RS2 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -42,7 +50,17 @@ RV64ZCB,Zcb,c.sb,"store byte, 16-bit encoding",c_sb_cg,,,,,,
 ,,,,,cp_rs1p_maxvals,RS1P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs2p_toggle,RS2P Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs2p_maxvals,RS2P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCB,Zcb,c.sh,"store halfword, 16-bit encoding",c_sh_cg,,,,,,
+RV64ZCB,"Zcb,ZcbZbb",c.sext.b,"Sign extend byte, 16-bit encoding",rv64zcb_c_sext_b_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_toggle,RDP Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,"Zcb,ZcbZbb",c.sext.h,"Sign extend halfword, 16-bit encoding",rv64zcb_c_sext_h_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_toggle,RDP Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,Zcb,c.sh,"store halfword, 16-bit encoding",rv64zcb_c_sh_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs1p,RS1 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs2p,RS2 (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -50,7 +68,17 @@ RV64ZCB,Zcb,c.sh,"store halfword, 16-bit encoding",c_sh_cg,,,,,,
 ,,,,,cp_rs1p_maxvals,RS1P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs2p_toggle,RS2P Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rs2p_maxvals,RS2P Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCB,Zcb,c.zext.b,"Zero extend byte, 16-bit encoding",c_zext_b_cg,,,,,,
+RV64ZCB,Zcb,c.zext.b,"Zero extend byte, 16-bit encoding",rv64zcb_c_zext_b_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_toggle,RDP Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,"Zcb,ZcbZbb",c.zext.h,"Zero extend halfword, 16-bit encoding",rv64zcb_c_zext_h_cg,,,,,,
+,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_toggle,RDP Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+,,,,,cp_rdp_maxvals,RDP Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
+RV64ZCB,"Zcb,ZcbZba",c.zext.w,"Zero extend word, 16-bit encoding",rv64zcb_c_zext_w_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rdp_toggle,RDP Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage

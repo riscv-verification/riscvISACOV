@@ -2,7 +2,7 @@ RV64ZCMP,Zcmp Code Size Reduction extension for stack register operations,1.0.0
 xlen,64
 ""
 Extension,Subset,Instruction,Description,Covergroup,Coverpoint,Coverpoint Description,Coverage Level,Pass/Fail Criteria,Test Type,Coverage Method
-RV64ZCMP,Zcmp,cm.mva01s,Move two s0-s7 registers into a0-a1,cm_mva01s_cg,,,,,,
+RV64ZCMP,Zcmp,cm.mva01s,Move two s0-s7 registers into a0-a1,rv64zcmp_cm_mva01s_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg1,Sreg register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg2,Sreg register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -10,7 +10,7 @@ RV64ZCMP,Zcmp,cm.mva01s,Move two s0-s7 registers into a0-a1,cm_mva01s_cg,,,,,,
 ,,,,,cp_sreg1_maxvals,Sreg1 Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg2_toggle,Sreg2 Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg2_maxvals,Sreg2 Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCMP,Zcmp,cm.mvsa01,Move a0-a1 into two registers of s0-s7,cm_mvsa01_cg,,,,,,
+RV64ZCMP,Zcmp,cm.mvsa01,Move a0-a1 into two registers of s0-s7,rv64zcmp_cm_mvsa01_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg1,Sreg register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg2,Sreg register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -18,7 +18,7 @@ RV64ZCMP,Zcmp,cm.mvsa01,Move a0-a1 into two registers of s0-s7,cm_mvsa01_cg,,,,,
 ,,,,,cp_sreg1_maxvals,Sreg1 Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg2_toggle,Sreg2 Toggle bits,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg2_maxvals,Sreg2 Max values,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCMP,Zcmp,cm.pop,Destroy Stack Frame,cm_pop_cg,,,,,,
+RV64ZCMP,Zcmp,cm.pop,Destroy Stack Frame,rv64zcmp_cm_pop_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg_list,Stack register List,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_stack_adj,Stack adjust value (popd),Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -26,7 +26,7 @@ RV64ZCMP,Zcmp,cm.pop,Destroy Stack Frame,cm_pop_cg,,,,,,
 ,,,,,cp_stack_fault_reg,register load during which fault occurred,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_stack_fault_step,sequence step during which fault occurred (pop),Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_fault_type,Type of Fault that occurred during load,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCMP,Zcmp,cm.popret,"Destroy Stack Frame, return to ra",cm_popret_cg,,,,,,
+RV64ZCMP,Zcmp,cm.popret,"Destroy Stack Frame, return to ra",rv64zcmp_cm_popret_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg_list,Stack register List,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_stack_adj,Stack adjust value (popd),Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -34,7 +34,7 @@ RV64ZCMP,Zcmp,cm.popret,"Destroy Stack Frame, return to ra",cm_popret_cg,,,,,,
 ,,,,,cp_stack_fault_reg,register load during which fault occurred,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_stack_fault_step,sequence step during which fault occurred (pop),Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_fault_type,Type of Fault that occurred during load,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCMP,Zcmp,cm.popretz,"Destroy Stack Frame, move zero into a0, return to ra",cm_popretz_cg,,,,,,
+RV64ZCMP,Zcmp,cm.popretz,"Destroy Stack Frame, move zero into a0, return to ra",rv64zcmp_cm_popretz_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg_list,Stack register List,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_stack_adj,Stack adjust value (popd),Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
@@ -42,7 +42,7 @@ RV64ZCMP,Zcmp,cm.popretz,"Destroy Stack Frame, move zero into a0, return to ra",
 ,,,,,cp_stack_fault_reg,register load during which fault occurred,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_stack_fault_step,sequence step during which fault occurred (pop),Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_fault_type,Type of Fault that occurred during load,Compliance Extended,Check against Reference Model,Constrained-Random,Functional Coverage
-RV64ZCMP,Zcmp,cm.push,Create Stack Frame,cm_push_cg,,,,,,
+RV64ZCMP,Zcmp,cm.push,Create Stack Frame,rv64zcmp_cm_push_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_sreg_list,Stack register List,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_stack_adj,Stack adjust value (push),Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage

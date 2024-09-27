@@ -14,7 +14,7 @@ Coverpoints DV Un-privileged Basic:  104
 
 | Extension | Subset | Instruction| Covergroup | Coverpoint     | Coverpoint Description | Coverpoint Level  |
 | ----------| ------ | ---------- | ---------- | -------------- | ---------------------- | ----------------- |
-| RV64M                 |              M |        div |      div_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |        div | rv64m_div_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -38,7 +38,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |              M |       divu |     divu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |       divu | rv64m_divu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -62,7 +62,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |              M |      divuw |    divuw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |      divuw | rv64m_divuw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -86,7 +86,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |              M |       divw |     divw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |       divw | rv64m_divw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -110,7 +110,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |        M,Zmmul |        mul |      mul_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |        M,Zmmul |        mul | rv64m_mul_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -134,7 +134,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |        M,Zmmul |       mulh |     mulh_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |        M,Zmmul |       mulh | rv64m_mulh_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -158,7 +158,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |        M,Zmmul |     mulhsu |   mulhsu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |        M,Zmmul |     mulhsu | rv64m_mulhsu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -182,7 +182,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |        M,Zmmul |      mulhu |    mulhu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |        M,Zmmul |      mulhu | rv64m_mulhu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -206,7 +206,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |        M,Zmmul |       mulw |     mulw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |        M,Zmmul |       mulw | rv64m_mulw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -230,7 +230,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |              M |        rem |      rem_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |        rem | rv64m_rem_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -254,7 +254,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |              M |       remu |     remu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |       remu | rv64m_remu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -278,7 +278,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |              M |      remuw |    remuw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |      remuw | rv64m_remuw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
@@ -302,7 +302,7 @@ Coverpoints DV Un-privileged Basic:  104
 |                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
 |                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64M                 |              M |       remw |     remw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
+| RV64M                 |              M |       remw | rv64m_remw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
 |                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
 |                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
 |                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic

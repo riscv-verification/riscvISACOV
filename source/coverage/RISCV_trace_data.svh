@@ -1,23 +1,24 @@
-//  
-// Copyright (c) 2024 Imperas Software Ltd., www.imperas.com  
-//   
-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0  
-//  
-// Licensed under the Apache License, Version 2.0 (the "License");  
-// you may not use this file except in compliance with the License.  
-// You may obtain a copy of the License at  
-//  
-//   http://www.apache.org/licenses/LICENSE-2.0  
-//  
-// Unless required by applicable law or agreed to in writing, software  
-// distributed under the License is distributed on an "AS IS" BASIS,  
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,  
-// either express or implied.  
-//  
-// See the License for the specific language governing permissions and  
-// limitations under the License.  
-//  
-//  
+//
+// Copyright (c) 2005-2024 Imperas Software Ltd., www.imperas.com
+//
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+// either express or implied.
+//
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// 
+
  
 class riscvTraceData
     #(
@@ -75,6 +76,11 @@ class riscvTraceData
         bit                       has_fs1;
         bit                       has_fs2;
         bit                       has_fs3;
+        bit                       has_vd;
+        bit                       has_vs1;
+        bit                       has_vs2;
+        bit                       has_vs3;
+        bit                       has_vm;
 
         string                      rd;
         string                      rs1;
@@ -84,6 +90,11 @@ class riscvTraceData
         string                      fs1;
         string                      fs2;
         string                      fs3;
+        string                      vd;
+        string                      vs1;
+        string                      vs2;
+        string                      vs3;
+        string                      vm;
 
         bit [(XLEN-1):0]          rd_val;
         bit [(XLEN-1):0]          rd_val_pre;
@@ -96,6 +107,13 @@ class riscvTraceData
         bit [(XLEN-1):0]          fs1_val;
         bit [(XLEN-1):0]          fs2_val;
         bit [(XLEN-1):0]          fs3_val;
+
+        bit [(VLEN-1):0]          vd_val;
+        bit [(VLEN-1):0]          vd_val_pre;
+        bit [(VLEN-1):0]          vs1_val;
+        bit [(VLEN-1):0]          vs2_val;
+        bit [(VLEN-1):0]          vs3_val;
+        bit [(VLEN-1):0]          vm_val;
 
         bit [(XLEN-1):0]          imm;
         bit [(XLEN-1):0]          imm2;

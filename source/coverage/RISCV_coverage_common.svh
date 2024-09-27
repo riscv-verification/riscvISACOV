@@ -1,23 +1,24 @@
-//  
-// Copyright (c) 2024 Imperas Software Ltd., www.imperas.com  
-//   
-// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0  
-//  
-// Licensed under the Apache License, Version 2.0 (the "License");  
-// you may not use this file except in compliance with the License.  
-// You may obtain a copy of the License at  
-//  
-//   http://www.apache.org/licenses/LICENSE-2.0  
-//  
-// Unless required by applicable law or agreed to in writing, software  
-// distributed under the License is distributed on an "AS IS" BASIS,  
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,  
-// either express or implied.  
-//  
-// See the License for the specific language governing permissions and  
-// limitations under the License.  
-//  
-//  
+//
+// Copyright (c) 2005-2024 Imperas Software Ltd., www.imperas.com
+//
+// SPDX-License-Identifier: Apache-2.0 WITH SHL-2.0
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+// either express or implied.
+//
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// 
+
  
 `ifndef COVER_QUIET 
     `define cover_info(s)     $display(s);
@@ -105,7 +106,6 @@
     `define COVER_TYPE_ILLEGAL_INST
 `endif
 `ifdef COVER_LEVEL_COMPL_EXT
-    `define COVER_TYPE_CROSS_VALUES
     `define COVER_TYPE_EQUAL
     `define COVER_TYPE_FAULTS
     `define COVER_TYPE_MAXVALS
@@ -113,6 +113,7 @@
     `define COVER_TYPE_TOGGLE
 `endif
 `ifdef COVER_LEVEL_DV_UP_BAS
+    `define COVER_TYPE_CROSS_VALUES
     `define COVER_TYPE_CSR
     `define COVER_TYPE_METRIC
     `define COVER_TYPE_FPVALUES
@@ -142,6 +143,36 @@
     `define XLEN_INT longint
     `define XLEN_UINT longint unsigned
 `endif
+
+
+`ifdef COVER_RV32V
+    `define COVER_RV32VB
+    `define COVER_RV32VX
+    `define COVER_RV32VF
+    `define COVER_RV32VI
+    `define COVER_RV32VM
+    `define COVER_RV32VP
+    `define COVER_RV32VR
+`endif
+
+`ifdef COVER_RV64V
+    `define COVER_RV64VB
+    `define COVER_RV64VX
+    `define COVER_RV64VF
+    `define COVER_RV64VI
+    `define COVER_RV64VM
+    `define COVER_RV64VP
+    `define COVER_RV64VR
+`endif
+
+`ifdef COVER_RV32M
+    `define COVER_MUL
+`endif
+
+`ifdef COVER_RV32ZMMUL
+    `define COVER_HAS_MUL
+`endif
+
 
 typedef struct { 
     string key;
@@ -231,6 +262,41 @@ typedef enum {
     f30,
     f31
 } fpr_name_t;
+
+typedef enum {
+        v0,
+        v1,
+        v2,
+        v3,
+        v4,
+        v5,
+        v6,
+        v7,
+        v8,
+        v9,
+        v10,
+        v11,
+        v12,
+        v13,
+        v14,
+        v15,
+        v16,
+        v17,
+        v18,
+        v19,
+        v20,
+        v21,
+        v22,
+        v23,
+        v24,
+        v25,
+        v26,
+        v27,
+        v28,
+        v29,
+        v30,
+        v31
+    } vdr_name_t;
 
 typedef enum {
     c_f8,
@@ -351,6 +417,44 @@ function int get_fpr_num(string key);
         "f29": return 29;
         "f30": return 30;
         "f31": return 31;
+    endcase
+    return -1;
+endfunction
+
+function int get_vdr_num(string key);
+    case(key)
+        "v0": return 0;
+        "v1": return 1;
+        "v2": return 2;
+        "v3": return 3;
+        "v4": return 4;
+        "v5": return 5;
+        "v6": return 6;
+        "v7": return 7;
+        "v8": return 8;
+        "v9": return 9;
+        "v10": return 10;
+        "v11": return 11;
+        "v12": return 12;
+        "v13": return 13;
+        "v14": return 14;
+        "v15": return 15;
+        "v16": return 16;
+        "v17": return 17;
+        "v18": return 18;
+        "v19": return 19;
+        "v20": return 20;
+        "v21": return 21;
+        "v22": return 22;
+        "v23": return 23;
+        "v24": return 24;
+        "v25": return 25;
+        "v26": return 26;
+        "v27": return 27;
+        "v28": return 28;
+        "v29": return 29;
+        "v30": return 30;
+        "v31": return 31;
     endcase
     return -1;
 endfunction

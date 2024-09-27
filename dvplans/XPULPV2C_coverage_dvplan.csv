@@ -2,7 +2,7 @@ XPULPV2C,OpenHW Group CORE-V ISA X PULP v2 Custom Extension Cluster Instructions
 xlen,32
 ""
 Extension,Subset,Instruction,Description,Covergroup,Coverpoint,Coverpoint Description,Coverage Level,Pass/Fail Criteria,Test Type,Coverage Method
-XPULPV2C,RVXPULPV2C,cv.elw,,cv_elw_cg,,,,,,
+XPULPV2C,RVXPULPV2C,cv.elw,,xpulpv2c_cv_elw_cg,,,,,,
 ,,,,,cp_asm_count,Number of times instruction is executed,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rd,RD (GPR) register assignment,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
 ,,,,,cp_rd_sign,RD (GPR) sign of value,Compliance Basic,Check against Reference Model,Constrained-Random,Functional Coverage
