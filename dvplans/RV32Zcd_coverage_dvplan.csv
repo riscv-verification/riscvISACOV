@@ -1,0 +1,48 @@
+RV32Zcd,c_fld_cg,,instruction,c.fld,
+,,cp_asm_count,ASM_COUNT,,Number of times instruction executed
+,,cp_illegal_inst,INST_ILLEGAL,,"If instruction is not implemented in this configuration, check that exception is being hit"
+,,cp_fd_reg_assign,REG_ASSIGN,fd,All legal register assignments
+,,cp_rs1_reg_assign,REG_ASSIGN,rs1,All legal register assignments
+,,cp_rs1_sign,REG_VALUE_SIGN,rs1,Check if register value is pos/neg/zero
+,,cp_imm_value,IMM_VALUE,imm,Check values for immediate
+,,cp_fd_value,REG_FPVALUE,fd,Check for significant floating-point values for each register
+,,cp_rs1_toggle,REG_VALUE_TOGGLE,rs1,Check for each bit toggling in each register
+,,cp_reg_hazards,REG_HAZARD,,Check for possible register hazards
+,,cp_freg_hazards,REG_HAZARD,,Check for possible register hazards
+,,,,,
+RV32Zcd,c_fldsp_cg,,instruction,c.fldsp,
+,,cp_asm_count,ASM_COUNT,,Number of times instruction executed
+,,cp_illegal_inst,INST_ILLEGAL,,"If instruction is not implemented in this configuration, check that exception is being hit"
+,,cp_fd_reg_assign,REG_ASSIGN,fd,All legal register assignments
+,,cp_rs1_reg_assign,REG_ASSIGN,rs1,All legal register assignments
+,,cp_rs1_sign,REG_VALUE_SIGN,rs1,Check if register value is pos/neg/zero
+,,cp_imm_value,IMM_VALUE,imm,Check values for immediate
+,,cp_fd_value,REG_FPVALUE,fd,Check for significant floating-point values for each register
+,,cp_rs1_toggle,REG_VALUE_TOGGLE,rs1,Check for each bit toggling in each register
+,,cp_reg_hazards,REG_HAZARD,,Check for possible register hazards
+,,cp_freg_hazards,REG_HAZARD,,Check for possible register hazards
+,,,,,
+RV32Zcd,c_fsd_cg,,instruction,c.fsd,
+,,cp_asm_count,ASM_COUNT,,Number of times instruction executed
+,,cp_illegal_inst,INST_ILLEGAL,,"If instruction is not implemented in this configuration, check that exception is being hit"
+,,cp_fs2_reg_assign,REG_ASSIGN,fs2,All legal register assignments
+,,cp_rs1_reg_assign,REG_ASSIGN,rs1,All legal register assignments
+,,cp_imm_value,IMM_VALUE,imm,Check values for immediate
+,,cp_rs1_value,REG_VALUE,rs1,Check address value
+,,cp_fs2_value,REG_FPVALUE,fs2,Check for significant floating-point values for each register
+,,cp_rs1_toggle,REG_VALUE_TOGGLE,rs1,Check for each bit toggling in each register
+,,cp_reg_hazards,REG_HAZARD,,Check for possible register hazards
+,,cp_freg_hazards,REG_HAZARD,,Check for possible register hazards
+,,,,,
+RV32Zcd,c_fsdsp_cg,,instruction,c.fsdsp,
+,,cp_asm_count,ASM_COUNT,,Number of times instruction executed
+,,cp_illegal_inst,INST_ILLEGAL,,"If instruction is not implemented in this configuration, check that exception is being hit"
+,,cp_fs2_reg_assign,REG_ASSIGN,fs2,All legal register assignments
+,,cp_rs1_reg_assign,REG_ASSIGN,rs1,All legal register assignments
+,,cp_imm_value,IMM_VALUE,imm,Check values for immediate
+,,cp_rs1_value,REG_VALUE,rs1,Check address value
+,,cp_fs2_value,REG_FPVALUE,fs2,Check for significant floating-point values for each register
+,,cp_rs1_toggle,REG_VALUE_TOGGLE,rs1,Check for each bit toggling in each register
+,,cp_reg_hazards,REG_HAZARD,,Check for possible register hazards
+,,cp_freg_hazards,REG_HAZARD,,Check for possible register hazards
+,,,,,

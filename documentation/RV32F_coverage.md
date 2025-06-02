@@ -1,421 +1,424 @@
 # riscvISACOV: RISC-V SystemVerilog Functional Coverage: RV32F
 
-ISA Extension: RV32F  
-Specification: F Standard Extension for Single-Precision Floating-Point  
+ISA Extension: F
+Description:   Extension for Single-Precision Floating-Point
+Specification: riscv-spec-20191213.pdf  
 Version:       2.2
 XLEN:          32 
 
-Instructions:  26  
-Covergroups:   26  
-Coverpoints total:   403  
-Coverpoints Compliance Basic:  167  
-Coverpoints Compliance Extended:  117  
-Coverpoints DV Un-privileged Basic:  119  
+Instructions:  30  
+Covergroups:   33  
+Coverpoints:   323  
 
-| Extension | Subset | Instruction| Covergroup | Coverpoint     | Coverpoint Description | Coverpoint Level  |
-| ----------| ------ | ---------- | ---------- | -------------- | ---------------------- | ----------------- |
-| RV32F                 |        F,Zfinx |     fadd.s | rv32f_fadd_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |   fclass.s | rv32f_fclass_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             |   cr_rd_fs1 | RD FS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |   fcvt.s.w | rv32f_fcvt_s_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |   cr_fd_rs1 | FD RS1 Cross | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |  fcvt.s.wu | rv32f_fcvt_s_wu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |   cr_fd_rs1 | FD RS1 Cross | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |   fcvt.w.s | rv32f_fcvt_w_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |   cr_rd_fs1 | RD FS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |  fcvt.wu.s | rv32f_fcvt_wu_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |   cr_rd_fs1 | RD FS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |     fdiv.s | rv32f_fdiv_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |      feq.s | rv32f_feq_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |   cr_rd_fs1 | RD FS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |      fle.s | rv32f_fle_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |   cr_rd_fs1 | RD FS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |      flt.s | rv32f_flt_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |   cr_rd_fs1 | RD FS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |              F |        flw | rv32f_flw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             |   cr_fd_rs1 | FD RS1 Cross | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |    fmadd.s | rv32f_fmadd_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs3 | FS3 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs3_frm | FS3 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs3 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs3_vals | FS3 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs3_vals | FS3 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |     fmax.s | rv32f_fmax_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |     fmin.s | rv32f_fmin_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |    fmsub.s | rv32f_fmsub_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs3 | FS3 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs3_frm | FS3 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs3 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs3_vals | FS3 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs3_vals | FS3 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |     fmul.s | rv32f_fmul_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |              F |    fmv.s.x |  fmv_s_x_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             |   cr_fd_rs1 | FD RS1 Cross | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-| RV32F                 |              F |    fmv.x.s |  fmv_x_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             |   cr_rd_fs1 | RD FS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |   fnmadd.s | rv32f_fnmadd_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs3 | FS3 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs3_frm | FS3 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs3 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs3_vals | FS3 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs3_vals | FS3 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |   fnmsub.s | rv32f_fnmsub_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs3 | FS3 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs3_frm | FS3 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs3 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs3_vals | FS3 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs3_vals | FS3 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |    fsgnj.s | rv32f_fsgnj_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |   fsgnjn.s | rv32f_fsgnjn_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |   fsgnjx.s | rv32f_fsgnjx_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |    fsqrt.s | rv32f_fsqrt_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |        F,Zfinx |     fsub.s | rv32f_fsub_s_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_fd | FD register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs1 | FS1 register assignment | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_frm | Floating Point FRM (Rounding mode) given as an operand | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_frm | Value of fcsr CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fcsr_fflags | Value of fcsr CSR, fflags field | Compliance Basic
-|                       |                |            |             | cp_csr_frm_frm | Value of frm CSR, frm field | Compliance Basic
-|                       |                |            |             | cp_csr_fflags_fflags | Value of fflags CSR, fflags field | Compliance Basic
-|                       |                |            |             |   cr_fd_frm | FD FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs1_frm | FS1 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cr_fs2_frm | FS2 FRM (ins rounding mode) Cross | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs1 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cmp_fd_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             | cmp_fs1_fs2 | Compare register assignment | Compliance Extended
-|                       |                |            |             |  cp_fd_vals | FD FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs1_vals | FS1 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             |  cr_fd_vals | FD FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs1_vals | FS1 FPU values Cross | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
-| RV32F                 |              F |        fsw | rv32f_fsw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_fs2 | FS2 register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             |  cr_fs2_rs1 | FS2 RS1 Cross | Compliance Extended
-|                       |                |            |             | cp_fs2_vals | FS2 FPU Special values | DV Un-privileged Basic
-|                       |                |            |             | cr_fs2_vals | FS2 FPU values Cross | DV Un-privileged Basic
+Covertypes available in this extension:
+    ASM_COUNT        - [BASIC] Number of times instruction executed
+    INST_ILLEGAL     - [BASIC] If instruction is not implemented in this configuration, check that exception is being hit
+    REG_ASSIGN       - [BASIC] All legal register assignments
+    REG_FPVALUE      - [EXTENDED] Check for significant floating-point values for each register
+    REG_HAZARD       - [EXTENDED] Check for possible register hazards
+    FP_RM            - [EXTENDED] Floating Point Rounding Mode
+    FP_FFLAG         - [EXTENDED] Floating Point Exception Flag
+    REG_VALUE        - [EXTENDED] Check significant values for each register
+    INST_ILLEGAL_XLEN - [EXTENDED] If instruction is illegal with this xlen, check that exception is being hit
+    REG_VALUE_SIGN   - [BASIC] Check if register value is pos/neg/zero
+    REG_VALUE_TOGGLE - [DV] Check for each bit toggling in each register
+    IMM_VALUE        - [BASIC] Check values for immediate
+    CSR_WRITE_COUNT  - [EXTENDED] Number of time CSR was written
+    CSR_COMPARE      - [DV] CSR comparisions with ImperasDV
+    CSR_FIELD_VALUE  - [EXTENDED] Value of CSR
+
+| Extension            | Covergroup           |  Coverpoint                    |  Type                | Name                 |  Description            
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+| RV32F                | fadd_s_cg            |                                | instruction          | fadd.s               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fclass_s_cg          |                                | instruction          | fclass.s             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check fp classify result                 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_l_s_cg          |                                | instruction          | fcvt.l.s             |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_lu_s_cg         |                                | instruction          | fcvt.lu.s            |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_s_l_cg          |                                | instruction          | fcvt.s.l             |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_s_lu_cg         |                                | instruction          | fcvt.s.lu            |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_s_w_cg          |                                | instruction          | fcvt.s.w             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_s_wu_cg         |                                | instruction          | fcvt.s.wu            |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_w_s_cg          |                                | instruction          | fcvt.w.s             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fcvt_wu_s_cg         |                                | instruction          | fcvt.wu.s            |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fdiv_s_cg            |                                | instruction          | fdiv.s               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | feq_s_cg             |                                | instruction          | feq.s                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check if compare was True or False       
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fle_s_cg             |                                | instruction          | fle.s                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check if compare was True or False       
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | flt_s_cg             |                                | instruction          | flt.s                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check if compare was True or False       
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | flw_cg               |                                | instruction          | flw                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fmadd_s_cg           |                                | instruction          | fmadd.s              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fs3_reg_assign              | REG_ASSIGN           | fs3                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs3_value                   | REG_FPVALUE          | fs3                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fmax_s_cg            |                                | instruction          | fmax.s               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fmin_s_cg            |                                | instruction          | fmin.s               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fmsub_s_cg           |                                | instruction          | fmsub.s              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fs3_reg_assign              | REG_ASSIGN           | fs3                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs3_value                   | REG_FPVALUE          | fs3                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fmul_s_cg            |                                | instruction          | fmul.s               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fmv_w_x_cg           |                                | instruction          | fmv.w.x              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fmv_x_w_cg           |                                | instruction          | fmv.x.w              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fnmadd_s_cg          |                                | instruction          | fnmadd.s             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fs3_reg_assign              | REG_ASSIGN           | fs3                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs3_value                   | REG_FPVALUE          | fs3                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fnmsub_s_cg          |                                | instruction          | fnmsub.s             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fs3_reg_assign              | REG_ASSIGN           | fs3                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs3_value                   | REG_FPVALUE          | fs3                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fsgnj_s_cg           |                                | instruction          | fsgnj.s              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fsgnjn_s_cg          |                                | instruction          | fsgnjn.s             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fsgnjx_s_cg          |                                | instruction          | fsgnjx.s             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fsqrt_s_cg           |                                | instruction          | fsqrt.s              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fsub_s_cg            |                                | instruction          | fsub.s               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fd_reg_assign               | REG_ASSIGN           | fd                   | All legal register assignments           
+|                      |                      | cp_fs1_reg_assign              | REG_ASSIGN           | fs1                  | All legal register assignments           
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_fd_value                    | REG_FPVALUE          | fd                   | Check for significant floating-point values for each register 
+|                      |                      | cp_fs1_value                   | REG_FPVALUE          | fs1                  | Check for significant floating-point values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_rm                          | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_frm                         | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cr_rm_frm                      | FP_RM                |                      | Floating Point Rounding Mode             
+|                      |                      | cp_exception_flags             | FP_FFLAG             |                      | Floating Point Exception Flag            
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | fsw_cg               |                                | instruction          | fsw                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_fs2_reg_assign              | REG_ASSIGN           | fs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_fs2_value                   | REG_FPVALUE          | fs2                  | Check for significant floating-point values for each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      | cp_freg_hazards                | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | csr_fcsr_cg          |                                | csr                  | fcsr                 |                                          
+|                      |                      | cp_write_cnt                   | CSR_WRITE_COUNT      |                      | Number of time CSR was written           
+|                      |                      | cp_compare_cnt                 | CSR_COMPARE          |                      | Number of times csr register was compared 
+|                      |                      | cp_fcsr_fflags_val             | CSR_FIELD_VALUE      |                      | Value of CSR                             
+|                      |                      | cp_fcsr_fflags_cmp             | CSR_COMPARE          |                      | DV Comparision of CSR Field              
+|                      |                      | cp_fcsr_frm_val                | CSR_FIELD_VALUE      |                      | Value of CSR                             
+|                      |                      | cp_fcsr_frm_cmp                | CSR_COMPARE          |                      | DV Comparision of CSR Field              
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | csr_fflags_cg        |                                | csr                  | fflags               |                                          
+|                      |                      | cp_write_cnt                   | CSR_WRITE_COUNT      |                      | Number of time CSR was written           
+|                      |                      | cp_compare_cnt                 | CSR_COMPARE          |                      | Number of times csr register was compared 
+|                      |                      | cp_fflags_fflags_val           | CSR_FIELD_VALUE      |                      | Value of CSR                             
+|                      |                      | cp_fflags_fflags_cmp           | CSR_COMPARE          |                      | DV Comparision of CSR Field              
+|                      |                      |                                |                      |                      |                                          
+| RV32F                | csr_frm_cg           |                                | csr                  | frm                  |                                          
+|                      |                      | cp_write_cnt                   | CSR_WRITE_COUNT      |                      | Number of time CSR was written           
+|                      |                      | cp_compare_cnt                 | CSR_COMPARE          |                      | Number of times csr register was compared 
+|                      |                      | cp_frm_frm_val                 | CSR_FIELD_VALUE      |                      | Value of CSR                             
+|                      |                      | cp_frm_frm_cmp                 | CSR_COMPARE          |                      | DV Comparision of CSR Field              
+|                      |                      |                                |                      |                      |                                          
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+
 
 

@@ -1,146 +1,327 @@
 # riscvISACOV: RISC-V SystemVerilog Functional Coverage: RV32C
 
-ISA Extension: RV32C  
-Specification: C Standard Extension for Compressed Instructions  
+ISA Extension: C
+Description:   Extension for Compressed Instructions
+Specification: riscv-spec-20191213.pdf  
 Version:       2.0
 XLEN:          32 
 
-Instructions:  25  
-Covergroups:   25  
-Coverpoints total:   128  
-Coverpoints Compliance Basic:  72  
-Coverpoints Compliance Extended:  55  
-Coverpoints DV Un-privileged Basic:  1  
+Instructions:  34  
+Covergroups:   34  
+Coverpoints:   229  
 
-| Extension | Subset | Instruction| Covergroup | Coverpoint     | Coverpoint Description | Coverpoint Level  |
-| ----------| ------ | ---------- | ---------- | -------------- | ---------------------- | ----------------- |
-| RV32C                 |          C,Zca |      c.add | rv32c_c_add_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV32C                 |          C,Zca |     c.addi | rv32c_c_addi_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-| RV32C                 |          C,Zca | c.addi16sp | rv32c_c_addi16sp_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-| RV32C                 |          C,Zca | c.addi4spn | rv32c_c_addi4spn_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-| RV32C                 |          C,Zca |      c.and | rv32c_c_and_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |     cp_rs2p | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-|                       |                |            |             | cp_rs2p_toggle | RS2P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2p_maxvals | RS2P Max values | Compliance Extended
-| RV32C                 |          C,Zca |     c.andi | rv32c_c_andi_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-| RV32C                 |          C,Zca |     c.beqz | rv32c_c_beqz_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             |     cp_rs1p | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1p_toggle | RS1P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1p_maxvals | RS1P Max values | Compliance Extended
-| RV32C                 |          C,Zca |     c.bnez | rv32c_c_bnez_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             |     cp_rs1p | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1p_toggle | RS1P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1p_maxvals | RS1P Max values | Compliance Extended
-| RV32C                 |          C,Zca |        c.j | rv32c_c_j_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-| RV32C                 |          C,Zca |      c.jal | rv32c_c_jal_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-| RV32C                 |          C,Zca |     c.jalr | rv32c_c_jalr_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-| RV32C                 |          C,Zca |       c.jr | rv32c_c_jr_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-| RV32C                 |          C,Zca |       c.li | rv32c_c_li_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-| RV32C                 |          C,Zca |      c.lui | rv32c_c_lui_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-| RV32C                 |          C,Zca |       c.lw | rv32c_c_lw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |     cp_rs1p | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1p_toggle | RS1P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-|                       |                |            |             | cp_rs1p_maxvals | RS1P Max values | Compliance Extended
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV32C                 |          C,Zca |     c.lwsp | rv32c_c_lwsp_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-| RV32C                 |          C,Zca |       c.mv | rv32c_c_mv_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV32C                 |          C,Zca |       c.or | rv32c_c_or_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |     cp_rs2p | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-|                       |                |            |             | cp_rs2p_toggle | RS2P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2p_maxvals | RS2P Max values | Compliance Extended
-| RV32C                 |          C,Zca |     c.slli | rv32c_c_slli_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-| RV32C                 |          C,Zca |     c.srai | rv32c_c_srai_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-| RV32C                 |          C,Zca |     c.srli | rv32c_c_srli_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-| RV32C                 |          C,Zca |      c.sub | rv32c_c_sub_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |     cp_rs2p | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-|                       |                |            |             | cp_rs2p_toggle | RS2P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2p_maxvals | RS2P Max values | Compliance Extended
-| RV32C                 |          C,Zca |       c.sw | rv32c_c_sw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |     cp_rs1p | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |     cp_rs2p | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1p_toggle | RS1P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1p_maxvals | RS1P Max values | Compliance Extended
-|                       |                |            |             | cp_rs2p_toggle | RS2P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2p_maxvals | RS2P Max values | Compliance Extended
-| RV32C                 |          C,Zca |     c.swsp | rv32c_c_swsp_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV32C                 |          C,Zca |      c.xor | rv32c_c_xor_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rdp | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |     cp_rs2p | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rdp_toggle | RDP Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rdp_maxvals | RDP Max values | Compliance Extended
-|                       |                |            |             | cp_rs2p_toggle | RS2P Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2p_maxvals | RS2P Max values | Compliance Extended
+Covertypes available in this extension:
+    ASM_COUNT        - [BASIC] Number of times instruction executed
+    INST_ILLEGAL     - [BASIC] If instruction is not implemented in this configuration, check that exception is being hit
+    REG_ASSIGN       - [BASIC] All legal register assignments
+    REG_COMPARE      - [EXTENDED] Register assignments using same register
+    REG_VALUE_SIGN   - [BASIC] Check if register value is pos/neg/zero
+    REG_VALUE_TOGGLE - [DV] Check for each bit toggling in each register
+    REG_HAZARD       - [EXTENDED] Check for possible register hazards
+    INST_ILLEGAL_XLEN - [EXTENDED] If instruction is illegal with this xlen, check that exception is being hit
+    IMM_VALUE        - [BASIC] Check values for immediate
+    REG_VALUE        - [EXTENDED] Check significant values for each register
+
+| Extension            | Covergroup           |  Coverpoint                    |  Type                | Name                 |  Description            
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+| RV32C                | c_add_cg             |                                | instruction          | c.add                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_addw_cg            |                                | instruction          | c.addw               |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_mv_cg              |                                | instruction          | c.mv                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_addi_cg            |                                | instruction          | c.addi               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_addiw_cg           |                                | instruction          | c.addiw              |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_addi16sp_cg        |                                | instruction          | c.addi16sp           |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_addi4spn_cg        |                                | instruction          | c.addi4spn           |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_li_cg              |                                | instruction          | c.li                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_lui_cg             |                                | instruction          | c.lui                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_and_cg             |                                | instruction          | c.and                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_or_cg              |                                | instruction          | c.or                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_sub_cg             |                                | instruction          | c.sub                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_subw_cg            |                                | instruction          | c.subw               |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_xor_cg             |                                | instruction          | c.xor                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_andi_cg            |                                | instruction          | c.andi               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_beqz_cg            |                                | instruction          | c.beqz               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_bnez_cg            |                                | instruction          | c.bnez               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_ebreak_cg          |                                | instruction          | c.ebreak             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_j_cg               |                                | instruction          | c.j                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_jal_cg             |                                | instruction          | c.jal                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_jalr_cg            |                                | instruction          | c.jalr               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_jr_cg              |                                | instruction          | c.jr                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_lw_cg              |                                | instruction          | c.lw                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_ld_cg              |                                | instruction          | c.ld                 |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_lwsp_cg            |                                | instruction          | c.lwsp               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_ldsp_cg            |                                | instruction          | c.ldsp               |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_nop_cg             |                                | instruction          | c.nop                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_slli_cg            |                                | instruction          | c.slli               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_srai_cg            |                                | instruction          | c.srai               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_srli_cg            |                                | instruction          | c.srli               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_sw_cg              |                                | instruction          | c.sw                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_sd_cg              |                                | instruction          | c.sd                 |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_swsp_cg            |                                | instruction          | c.swsp               |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32C                | c_sdsp_cg            |                                | instruction          | c.sdsp               |                                          
+|                      |                      | cp_illegal_xlen                | INST_ILLEGAL_XLEN    |                      | If instruction is illegal with this xlen, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+
 
 

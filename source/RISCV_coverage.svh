@@ -47,7 +47,7 @@ class coverage #(
         save_rvvi_data(trap, hart, issue, disass);
         
         sample_extensions(hart, issue);
-        super.sample_idv_metrics();
+        super.sample_idv();
         if (csrs_written(hart, issue)) begin
             sample_csrs(hart, issue);
         end

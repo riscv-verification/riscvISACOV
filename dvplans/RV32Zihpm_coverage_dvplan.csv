@@ -1,0 +1,8 @@
+RV32Zihpm,csr_hpmcounter3_cg,,csr,hpmcounter3,
+,,cp_write_cnt,CSR_WRITE_COUNT,,Number of time CSR was written
+,,cp_compare_cnt,CSR_COMPARE,,Number of times csr register was compared
+,,,,,
+RV32Zihpm,csr_hpmcounter3h_cg,,csr,hpmcounter3h,
+,,cp_write_cnt,CSR_WRITE_COUNT,,Number of time CSR was written
+,,cp_compare_cnt,CSR_COMPARE,,Number of times csr register was compared
+,,,,,
