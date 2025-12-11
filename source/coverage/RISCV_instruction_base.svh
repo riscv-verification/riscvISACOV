@@ -233,36 +233,17 @@ class RISCV_instruction
     `endif
             default: begin
                 $display("ERROR: SystemVerilog Functional Coverage: get_gpr_reg(%0s) not found gpr", key);
+`ifdef COVER_ERRORS_AS_WARNINGS
+                return x0;
+`else
                 $finish(-1);
+`endif
             end
             endcase
     endfunction
     
     
-    function gpr_reduced_name_t get_gpr_c_reg (string key); 
-        case (key)
-                "x8": return c_x8;
-            "s0": return c_x8;
-            "x9": return c_x9;
-            "s1": return c_x9;
-            "x10": return c_x10;
-            "a0": return c_x10;
-            "x11": return c_x11;
-            "a1": return c_x11;
-            "x12": return c_x12;
-            "a2": return c_x12;
-            "x13": return c_x13;
-            "a3": return c_x13;
-            "x14": return c_x14;
-            "a4": return c_x14;
-            "x15": return c_x15;
-            "a5": return c_x15;
-            default: begin
-                $display("ERROR: SystemVerilog Functional Coverage: get_gpr_c_reg(%0s) not found gpr", key);
-                $finish(-1);
-            end
-            endcase
-    endfunction
+
 
     function int get_imm(string s);
         int val;
@@ -282,60 +263,80 @@ class RISCV_instruction
     function fpr_name_t get_fpr_reg (string key);
         case (key)
                 "f0": return f0;
+            "ft0": return f0;
             "f1": return f1;
+            "ft1": return f1;
             "f2": return f2;
+            "ft2": return f2;
             "f3": return f3;
+            "ft3": return f3;
             "f4": return f4;
+            "ft4": return f4;
             "f5": return f5;
+            "ft5": return f5;
             "f6": return f6;
+            "ft6": return f6;
             "f7": return f7;
+            "ft7": return f7;
             "f8": return f8;
+            "fs0": return f8;
             "f9": return f9;
+            "fs1": return f9;
             "f10": return f10;
+            "fa0": return f10;
             "f11": return f11;
+            "fa1": return f11;
             "f12": return f12;
+            "fa2": return f12;
             "f13": return f13;
+            "fa3": return f13;
             "f14": return f14;
+            "fa4": return f14;
             "f15": return f15;
+            "fa5": return f15;
             "f16": return f16;
+            "fa6": return f16;
             "f17": return f17;
+            "fa7": return f17;
             "f18": return f18;
+            "fs2": return f18;
             "f19": return f19;
+            "fs3": return f19;
             "f20": return f20;
+            "fs4": return f20;
             "f21": return f21;
+            "fs5": return f21;
             "f22": return f22;
+            "fs6": return f22;
             "f23": return f23;
+            "fs7": return f23;
             "f24": return f24;
+            "fs8": return f24;
             "f25": return f25;
+            "fs9": return f25;
             "f26": return f26;
+            "fs10": return f26;
             "f27": return f27;
+            "fs11": return f27;
             "f28": return f28;
+            "ft8": return f28;
             "f29": return f29;
+            "ft9": return f29;
             "f30": return f30;
+            "ft10": return f30;
             "f31": return f31;
+            "ft11": return f31;
             default: begin
                 $display("ERROR: SystemVerilog Functional Coverage: get_fpr_reg(%0s) not found fpr", key);
+`ifdef COVER_ERRORS_AS_WARNINGS
+                return f0;
+`else
                 $finish(-1);
+`endif
             end
         endcase
     endfunction
 
-    function fpr_reduced_name_t get_fpr_c_reg (string key);
-        case (key)
-                "f8": return c_f8;
-            "f9": return c_f9;
-            "f10": return c_f10;
-            "f11": return c_f11;
-            "f12": return c_f12;
-            "f13": return c_f13;
-            "f14": return c_f14;
-            "f15": return c_f15;
-            default: begin
-                $display("ERROR: SystemVerilog Functional Coverage: get_fpr_c_reg(%0s) not found fpr", key);
-                $finish(-1);
-            end
-        endcase
-    endfunction
 
     function vdr_name_t get_vdr_reg (string key);
         case (key)
@@ -371,9 +372,56 @@ class RISCV_instruction
             "v29": return v29;
             "v30": return v30;
             "v31": return v31;
+            "v0_v1": return v0_v1;
+            "v2_v3": return v2_v3;
+            "v4_v5": return v4_v5;
+            "v6_v7": return v6_v7;
+            "v8_v9": return v8_v9;
+            "v10_v11": return v10_v11;
+            "v12_v13": return v12_v13;
+            "v14_v15": return v14_v15;
+            "v16_v17": return v16_v17;
+            "v18_v19": return v18_v19;
+            "v20_v21": return v20_v21;
+            "v22_v23": return v22_v23;
+            "v24_v25": return v24_v25;
+            "v26_v27": return v26_v27;
+            "v28_v29": return v28_v29;
+            "v30_v31": return v30_v31;
+            "v0_v3": return v0_v3;
+            "v4_v7": return v4_v7;
+            "v8_v11": return v8_v11;
+            "v12_v15": return v12_v15;
+            "v16_v19": return v16_v19;
+            "v20_v23": return v20_v23;
+            "v24_v27": return v24_v27;
+            "v28_v31": return v28_v31;
+            "v0_v7": return v0_v7;
+            "v8_v15": return v8_v15;
+            "v16_v23": return v16_v23;
+            "v24_v31": return v24_v31;
             default: begin
-                $display("ERROR: SystemVerilog Functional Coverage: get_vdr_reg(%0s) not found vdr", key);
+                $display("ERROR: SystemVerilog Functional Coverage: get_vdr_reg(%0s) not found vdr for %s", key, current.disass);
+`ifdef COVER_ERRORS_AS_WARNINGS
+                return v0;
+`else
                 $finish(-1);
+`endif
+            end
+        endcase
+    endfunction
+
+    function bit get_vm_reg (string key);
+        case (key)
+            "v0.t": return 1;
+            "": return 0;
+            default: begin
+                $display("ERROR: SystemVerilog Functional Coverage: get_vm_reg(%0s) not found vdr for %s", key, current.disass);
+`ifdef COVER_ERRORS_AS_WARNINGS
+                return 0;
+`else
+                $finish(-1);
+`endif
             end
         endcase
     endfunction
@@ -408,6 +456,20 @@ class RISCV_instruction
         current.rs3_val = prev.x_wdata[get_gpr_num(ops[offset].key)];
     endfunction
 
+    virtual function void add_reg_offset(int offset);
+        current.has_rs1 = 1;
+        if (ops[offset+1].key == "") begin
+            current.imm = 0;
+            current.rs1 = ops[offset].key;
+            current.rs1_val = prev.x_wdata[get_gpr_num(ops[offset].key)];
+        end
+        else begin
+            current.imm = get_imm(ops[offset].key);
+            current.rs1 = ops[offset+1].key;
+            current.rs1_val = prev.x_wdata[get_gpr_num(ops[offset+1].key)];
+        end
+    endfunction
+
     virtual function void add_imm(int offset);
         current.imm = get_imm(ops[offset].key);
     endfunction
@@ -421,7 +483,7 @@ class RISCV_instruction
     endfunction
 
     virtual function void add_imm_addr(int offset);
-        current.imm = ops[offset].key.atohex();
+        current.imm = get_imm(ops[offset].key);
     endfunction
 
     virtual function void add_csr(int offset);    
@@ -482,36 +544,241 @@ class RISCV_instruction
         end
     endfunction
 
-    virtual function void add_vd(int offset);
-        current.has_vd = 1;
-        current.vd = ops[offset].key;
-        current.vd_val = current.v_wdata[get_vdr_num(ops[offset].key)];
-        current.vd_val_pre = prev.v_wdata[get_vdr_num(ops[offset].key)];
+    virtual function void add_fp_rm(int offset);
+        current.fp_rm = ops[offset].key;
     endfunction
 
-    virtual function void add_vs1(int offset);
+
+
+    virtual function void add_vd(int offset, int emul);
+        int n;
+        string s,e;
+        current.has_vd = 1;
+        current.vd = ops[offset].key;
+        n = get_vdr_num(ops[offset].key);
+        if (emul > 1 && emul <= 8) begin
+            s.itoa(n);
+            e.itoa(n+emul-1);
+            current.vd = {"v",s,"_v",e};
+            //$display("vd=%s, lmul=%d",current.vd,emul);
+        end
+        current.vd_val = current.v_wdata[n];
+        current.vd_val_pre = prev.v_wdata[n];
+    endfunction
+
+    virtual function void add_vs1(int offset, int emul);
+        int n;
+        string s,e;
         current.has_vs1 = 1;
         current.vs1 = ops[offset].key;
+         n = get_vdr_num(ops[offset].key);
+        if (emul > 1 && emul <= 8) begin
+            s.itoa(n);
+            e.itoa(n+emul-1);
+            current.vs1 = {"v",s,"_v",e};
+            //$display("vs1=%s, lmul=%d",current.vs1,emul);
+        end
         current.vs1_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
     endfunction
 
-    virtual function void add_vs2(int offset);
+    virtual function void add_vs2(int offset, int emul);
+        int n;
+        string s,e;
         current.has_vs2 = 1;
         current.vs2 = ops[offset].key;
+         n = get_vdr_num(ops[offset].key);
+        if (emul > 1 && emul <= 8) begin
+            s.itoa(n);
+            e.itoa(n+emul-1);
+            current.vs2 = {"v",s,"_v",e};
+            //$display("vs2=%s, lmul=%d",current.vs2,emul);
+        end
         current.vs2_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
     endfunction
 
-    virtual function void add_vs3(int offset);
+    virtual function void add_vs3(int offset, int emul);
+        int n;
+        string s,e;
         current.has_vs3 = 1;
         current.vs3 = ops[offset].key;
+        n = get_vdr_num(ops[offset].key);
+        if (emul > 1 && emul <= 8) begin
+            s.itoa(n);
+            e.itoa(n+emul-1);
+            current.vs3 = {"v",s,"_v",e};
+            //$display("vs3=%s, lmul=%d",current.vs3,emul);
+        end
         current.vs3_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
     endfunction
 
     virtual function void add_vm(int offset);
         current.has_vm = 1;
-        current.vm = ops[offset].key;
-        current.vm_val = prev.v_wdata[get_vdr_num(ops[offset].key)];
+        current.vm = ops[offset].key;  //.substr(0,1);
+        current.vm_val = prev.v_wdata[get_vdr_num(ops[offset].key)];   //.substr(0,1))];
+        //$display("vm=%s",current.vm);
     endfunction
+
+    typedef enum {
+    c_ra = 4,
+    c_ra_s0,
+    c_ra_s0_s1,
+    c_ra_s0_s2,
+    c_ra_s0_s3,
+    c_ra_s0_s4,
+    c_ra_s0_s5,
+    c_ra_s0_s6,
+    c_ra_s0_s7,
+    c_ra_s0_s8,
+    c_ra_s0_s9,
+    c_ra_s0_s11
+} stack_reg_list_t;
+
+function stack_reg_list_t get_sreg_list (string key); 
+    case (key)
+        "{ra}":    return c_ra;
+        "{x1}":    return c_ra;
+        "{ra,s0}": return c_ra_s0;
+        "{x1,x8}": return c_ra_s0;
+        "{ra,s0-s1}": return c_ra_s0_s1;
+        "{x1,x8-x9}": return c_ra_s0_s1;
+        "{ra,s0-s2}": return c_ra_s0_s2;
+        "{x1,x8-x9,x18}": return c_ra_s0_s2;
+        "{ra,s0-s3}": return c_ra_s0_s3;
+        "{x1,x8-x9,x18-x19}": return c_ra_s0_s3;
+        "{ra,s0-s4}": return c_ra_s0_s4;
+        "{x1,x8-x9,x18-x20}": return c_ra_s0_s4;
+        "{ra,s0-s5}": return c_ra_s0_s5;
+        "{x1,x8-x9,x18-x21}": return c_ra_s0_s5;
+        "{ra,s0-s6}": return c_ra_s0_s6;
+        "{x1,x8-x9,x18-x22}": return c_ra_s0_s6;
+        "{ra,s0-s7}": return c_ra_s0_s7;
+        "{x1,x8-x9,x18-x23}": return c_ra_s0_s7;
+        "{ra,s0-s8}": return c_ra_s0_s8;
+        "{x1,x8-x9,x18-x24}": return c_ra_s0_s8;
+        "{ra,s0-s9}": return c_ra_s0_s9;
+        "{x1,x8-x9,x18-x25}": return c_ra_s0_s9;
+        "{ra,s0-s11}": return c_ra_s0_s11;
+        "{x1,x8-x9,x18-x27}": return c_ra_s0_s11;
+        default: begin
+            $display("ERROR: SystemVerilog Functional Coverage: get_sreg_list(%0s) not found sreg list", key);
+            $finish(-1);
+        end
+    endcase
+endfunction
+
+typedef enum {
+        s0,
+        s1,
+        s2,
+        s3,
+        s4,
+        s5,
+        s6,
+        s7
+    } sreg_name_t;
+
+
+
+function int get_sreg_num_regs (string key); 
+    case (key)
+        "{ra}":    return 1;
+        "{x1}":    return 1;
+        "{ra,s0}": return 2;
+        "{x1,x8}": return 2;
+        "{ra,s0-s1}": return 3;
+        "{x1,x8-x9}": return 3;
+        "{ra,s0-s2}": return 4;
+        "{x1,x8-x9,x18}": return 4;
+        "{ra,s0-s3}": return 5;
+        "{x1,x8-x9,x18-x19}": return 5;
+        "{ra,s0-s4}": return 6;
+        "{x1,x8-x9,x18-x20}": return 6;
+        "{ra,s0-s5}": return 7;
+        "{x1,x8-x9,x18-x21}": return 7;
+        "{ra,s0-s6}": return 8;
+        "{x1,x8-x9,x18-x22}": return 8;
+        "{ra,s0-s7}": return 9;
+        "{x1,x8-x9,x18-x23}": return 9;
+        "{ra,s0-s8}": return 10;
+        "{x1,x8-x9,x18-x24}": return 10;
+        "{ra,s0-s9}": return 11;
+        "{x1,x8-x9,x18-x25}": return 11;
+        "{ra,s0-s11}": return 13;
+        "{x1,x8-x9,x18-x27}": return 13;
+        default: begin
+            $display("ERROR: SystemVerilog Functional Coverage: get_sreg_num_regs(%0s) not found sreg list", key);
+            $finish(-1);
+        end
+    endcase
+endfunction
+
+function sreg_name_t get_stack_reg (string key); 
+    case (key)
+        "x8": return s0;
+        "s0": return s0;
+        "x9": return s1;
+        "s1": return s1;
+        "x18": return s2;
+        "s2": return s2;
+        "x19": return s3;
+        "s3": return s3;
+        "x20": return s4;
+        "s4": return s4;
+        "x21": return s5;
+        "s5": return s5;
+        "x22": return s6;
+        "s6": return s6;
+        "x23": return s7;
+        "s7": return s7;
+        default: begin
+            $display("ERROR: SystemVerilog Functional Coverage: get_stack_reg(%0s) not found sreg for", key);
+            $finish(-1);
+        end
+        endcase
+endfunction
+
+function int get_stack_fault_offset(int hart, int issue, int offset);
+    int sp = get_gpr_val(hart, issue, "x2", `SAMPLE_AFTER);
+    int csraddr = get_csr_addr(hart, "mtval");
+    int addr = traceDataQ[hart][issue][`SAMPLE_AFTER].csr[csraddr];
+    return (sp + offset - addr) / (XLEN/8);
+endfunction
+
+function int get_spimm(string s);
+    int val;
+    if (s[1] == "x") begin
+        s = s.substr(2,s.len()-1);
+        val = s.atohex ();
+    end else if (s[0] == "-") begin
+        s = s.substr(1,s.len()-1);
+        val = 0 - s.atoi();
+    end else begin
+        val = s.atoi();
+    end
+    return val;
+
+endfunction
+
+virtual function void add_spimm(int offset);
+    current.imm = get_spimm(ops[offset].key);
+endfunction
+
+virtual function void add_rlist(int offset);
+    
+endfunction
+
+virtual function void add_sreg1(int offset);
+    current.has_rs1 = 1;
+    current.rs1 = ops[offset].key;
+    current.rs1_val = prev.x_wdata[get_gpr_num(ops[offset].key)];
+endfunction
+
+virtual function void add_sreg2(int offset);
+    current.has_rs2 = 1;
+    current.rs2 = ops[offset].key;
+    current.rs2_val = prev.x_wdata[get_gpr_num(ops[offset].key)];
+endfunction
+
 
 endclass
 

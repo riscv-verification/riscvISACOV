@@ -123,7 +123,7 @@
 
       // csr values in rvvi are only valid when csr_wb is set.  Copy values into
       // rvviData when set, such that csr will give current value for any csr.
-
+       rvviData.csr = traceDataQ[hart][issue][0].csr;
       rvviData.csr_wb = this.rvvi.csr_wb[hart][issue];
       // Update changed values
       if (rvviData.csr_wb != 'b0) begin

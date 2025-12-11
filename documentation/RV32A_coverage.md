@@ -1,188 +1,955 @@
 # riscvISACOV: RISC-V SystemVerilog Functional Coverage: RV32A
 
-ISA Extension: RV32A  
-Specification: A Standard Extension for Atomic Instructions  
+ISA Extension: A
+Description:   Extension for Atomic Memory Operations
+Specification: riscv-spec-20191213.pdf  
 Version:       2.1
 XLEN:          32 
 
-Instructions:  44  
-Covergroups:   44  
-Coverpoints total:   172  
-Coverpoints Compliance Basic:  172  
 
-| Extension | Subset | Instruction| Covergroup | Coverpoint     | Coverpoint Description | Coverpoint Level  |
-| ----------| ------ | ---------- | ---------- | -------------- | ---------------------- | ----------------- |
-| RV32A                 |                |   amoadd.w | rv32a_amoadd_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoadd.w.aq | rv32a_amoadd_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoadd.w.aqrl | rv32a_amoadd_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoadd.w.rl | rv32a_amoadd_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |   amoand.w | rv32a_amoand_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoand.w.aq | rv32a_amoand_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoand.w.aqrl | rv32a_amoand_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoand.w.rl | rv32a_amoand_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |   amomax.w | rv32a_amomax_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomax.w.aq | rv32a_amomax_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomax.w.aqrl | rv32a_amomax_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomax.w.rl | rv32a_amomax_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |  amomaxu.w | rv32a_amomaxu_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomaxu.w.aq | rv32a_amomaxu_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomaxu.w.aqrl | rv32a_amomaxu_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomaxu.w.rl | rv32a_amomaxu_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |   amomin.w | rv32a_amomin_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomin.w.aq | rv32a_amomin_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomin.w.aqrl | rv32a_amomin_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amomin.w.rl | rv32a_amomin_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |  amominu.w | rv32a_amominu_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amominu.w.aq | rv32a_amominu_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amominu.w.aqrl | rv32a_amominu_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amominu.w.rl | rv32a_amominu_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |    amoor.w | rv32a_amoor_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoor.w.aq | rv32a_amoor_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoor.w.aqrl | rv32a_amoor_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoor.w.rl | rv32a_amoor_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |  amoswap.w | rv32a_amoswap_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoswap.w.aq | rv32a_amoswap_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoswap.w.aqrl | rv32a_amoswap_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoswap.w.rl | rv32a_amoswap_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |   amoxor.w | rv32a_amoxor_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoxor.w.aq | rv32a_amoxor_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoxor.w.aqrl | rv32a_amoxor_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                | amoxor.w.rl | rv32a_amoxor_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |       lr.w | rv32a_lr_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |    lr.w.aq | rv32a_lr_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |  lr.w.aqrl | rv32a_lr_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |    lr.w.rl | rv32a_lr_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |       sc.w | rv32a_sc_w_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |    sc.w.aq | rv32a_sc_w_aq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |  sc.w.aqrl | rv32a_sc_w_aqrl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-| RV32A                 |                |    sc.w.rl | rv32a_sc_w_rl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
+This extensions includes:
+RV32Zaamo
+RV32Zalrsc
+
+| Extension            | Covergroup           |  Coverpoint                    |  Type                | Name                 |  Description            
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+| RV32Zaamo            | amoswap_w_cg         |                                | instruction          | amoswap.w            |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoswap_w_aq_cg      |                                | instruction          | amoswap.w.aq         |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoswap_w_rl_cg      |                                | instruction          | amoswap.w.rl         |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoswap_w_aqrl_cg    |                                | instruction          | amoswap.w.aqrl       |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoadd_w_cg          |                                | instruction          | amoadd.w             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoadd_w_aq_cg       |                                | instruction          | amoadd.w.aq          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoadd_w_rl_cg       |                                | instruction          | amoadd.w.rl          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoadd_w_aqrl_cg     |                                | instruction          | amoadd.w.aqrl        |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoand_w_cg          |                                | instruction          | amoand.w             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoand_w_aq_cg       |                                | instruction          | amoand.w.aq          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoand_w_rl_cg       |                                | instruction          | amoand.w.rl          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoand_w_aqrl_cg     |                                | instruction          | amoand.w.aqrl        |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoor_w_cg           |                                | instruction          | amoor.w              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoor_w_aq_cg        |                                | instruction          | amoor.w.aq           |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoor_w_rl_cg        |                                | instruction          | amoor.w.rl           |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoor_w_aqrl_cg      |                                | instruction          | amoor.w.aqrl         |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoxor_w_cg          |                                | instruction          | amoxor.w             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoxor_w_aq_cg       |                                | instruction          | amoxor.w.aq          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoxor_w_rl_cg       |                                | instruction          | amoxor.w.rl          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amoxor_w_aqrl_cg     |                                | instruction          | amoxor.w.aqrl        |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomax_w_cg          |                                | instruction          | amomax.w             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomax_w_aq_cg       |                                | instruction          | amomax.w.aq          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomax_w_rl_cg       |                                | instruction          | amomax.w.rl          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomax_w_aqrl_cg     |                                | instruction          | amomax.w.aqrl        |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomaxu_w_cg         |                                | instruction          | amomaxu.w            |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomaxu_w_aq_cg      |                                | instruction          | amomaxu.w.aq         |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomaxu_w_rl_cg      |                                | instruction          | amomaxu.w.rl         |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomaxu_w_aqrl_cg    |                                | instruction          | amomaxu.w.aqrl       |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomin_w_cg          |                                | instruction          | amomin.w             |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomin_w_aq_cg       |                                | instruction          | amomin.w.aq          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomin_w_rl_cg       |                                | instruction          | amomin.w.rl          |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amomin_w_aqrl_cg     |                                | instruction          | amomin.w.aqrl        |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amominu_w_cg         |                                | instruction          | amominu.w            |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amominu_w_aq_cg      |                                | instruction          | amominu.w.aq         |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amominu_w_rl_cg      |                                | instruction          | amominu.w.rl         |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zaamo            | amominu_w_aqrl_cg    |                                | instruction          | amominu.w.aqrl       |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | lr_w_cg              |                                | instruction          | lr.w                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | lr_w_aq_cg           |                                | instruction          | lr.w.aq              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | lr_w_rl_cg           |                                | instruction          | lr.w.rl              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | lr_w_aqrl_cg         |                                | instruction          | lr.w.aqrl            |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | sc_w_cg              |                                | instruction          | sc.w                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | sc_w_aq_cg           |                                | instruction          | sc.w.aq              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | sc_w_rl_cg           |                                | instruction          | sc.w.rl              |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV32Zalrsc           | sc_w_aqrl_cg         |                                | instruction          | sc.w.aqrl            |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+
 
 

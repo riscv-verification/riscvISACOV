@@ -95,6 +95,7 @@ class riscvTraceData
         string                      vs2;
         string                      vs3;
         string                      vm;
+        string                      fp_rm;
 
         bit [(XLEN-1):0]          rd_val;
         bit [(XLEN-1):0]          rd_val_pre;

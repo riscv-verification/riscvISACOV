@@ -1,727 +1,894 @@
 # riscvISACOV: RISC-V SystemVerilog Functional Coverage: RV64I
 
-ISA Extension: RV64I  
-Specification: I Base Integer Instruction Set  
-Version:       2.1
+ISA Extension: RV64I
+Description:   Base Integer Instruction Set
+Specification: riscv-spec-20191213.pdf  
+Version:       2.0
 XLEN:          64 
 
-Instructions:  49  
-Covergroups:   49  
-Coverpoints total:   709  
-Coverpoints Compliance Basic:  311  
-Coverpoints Compliance Extended:  236  
-Coverpoints DV Un-privileged Basic:  162  
+Instructions:  51  
+Covergroups:   51  
+Coverpoints:   759  
 
-| Extension | Subset | Instruction| Covergroup | Coverpoint     | Coverpoint Description | Coverpoint Level  |
-| ----------| ------ | ---------- | ---------- | -------------- | ---------------------- | ----------------- |
-| RV64I                 |                |        add | rv64i_add_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64I                 |                |       addi | rv64i_addi_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |  cr_rs1_imm | Cross coverage of RS1 sign and Imm sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |      addiw | rv64i_addiw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |  cr_rs1_imm | Cross coverage of RS1 sign and Imm sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       addw | rv64i_addw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64I                 |                |        and | rv64i_and_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64I                 |                |       andi | rv64i_andi_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |  cr_rs1_imm | Cross coverage of RS1 sign and Imm sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |      auipc | rv64i_auipc_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate values | Compliance Basic
-|                       |                |            |             | cp_imm_zero | Immediate values | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-| RV64I                 |                |        beq | rv64i_beq_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             | cr_nord_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV64I                 |                |        bge | rv64i_bge_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             | cr_nord_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV64I                 |                |       bgeu | rv64i_bgeu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             | cr_nord_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV64I                 |                |        blt | rv64i_blt_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             | cr_nord_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV64I                 |                |       bltu | rv64i_bltu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             | cr_nord_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV64I                 |                |        bne | rv64i_bne_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |   cp_offset | Branch Immediate Offset value | Compliance Basic
-|                       |                |            |             | cr_nord_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-| RV64I                 |                |        jal | rv64i_jal_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate values | Compliance Basic
-|                       |                |            |             | cp_imm_zero | Immediate values | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-| RV64I                 |                |       jalr | rv64i_jalr_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-| RV64I                 |                |         lb | rv64i_lb_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_mem_hazard | Memory Hazard | DV Un-privileged Basic
-| RV64I                 |                |        lbu | rv64i_lbu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_mem_hazard | Memory Hazard | DV Un-privileged Basic
-| RV64I                 |                |         ld | rv64i_ld_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_mem_hazard | Memory Hazard | DV Un-privileged Basic
-| RV64I                 |                |         lh | rv64i_lh_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_mem_hazard | Memory Hazard | DV Un-privileged Basic
-| RV64I                 |                |        lhu | rv64i_lhu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_mem_hazard | Memory Hazard | DV Un-privileged Basic
-| RV64I                 |                |        lui | rv64i_lui_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate values | Compliance Basic
-|                       |                |            |             | cp_imm_zero | Immediate values | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-| RV64I                 |                |         lw | rv64i_lw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_mem_hazard | Memory Hazard | DV Un-privileged Basic
-| RV64I                 |                |        lwu | rv64i_lwu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_mem_hazard | Memory Hazard | DV Un-privileged Basic
-| RV64I                 |                |         or | rv64i_or_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64I                 |                |        ori | rv64i_ori_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |  cr_rs1_imm | Cross coverage of RS1 sign and Imm sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |         sb | rv64i_sb_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cp_mem_unaligned | Memory unaligned access | DV Un-privileged Basic
-| RV64I                 |                |         sd | rv64i_sd_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cp_mem_unaligned | Memory unaligned access | DV Un-privileged Basic
-| RV64I                 |                |         sh | rv64i_sh_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cp_mem_unaligned | Memory unaligned access | DV Un-privileged Basic
-| RV64I                 |                |        sll | rv64i_sll_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       slli | rv64i_slli_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_shift | Immediate Shift | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |      slliw | rv64i_slliw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_shift | Immediate Shift | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       sllw | rv64i_sllw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |        slt | rv64i_slt_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       slti | rv64i_slti_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |  cr_rs1_imm | Cross coverage of RS1 sign and Imm sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |      sltiu | rv64i_sltiu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |  cr_rs1_imm | Cross coverage of RS1 sign and Imm sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       sltu | rv64i_sltu_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |        sra | rv64i_sra_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       srai | rv64i_srai_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_shift | Immediate Shift | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |      sraiw | rv64i_sraiw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_shift | Immediate Shift | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       sraw | rv64i_sraw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |        srl | rv64i_srl_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       srli | rv64i_srli_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_shift | Immediate Shift | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |      srliw | rv64i_srliw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_shift | Immediate Shift | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |       srlw | rv64i_srlw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-| RV64I                 |                |        sub | rv64i_sub_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64I                 |                |       subw | rv64i_subw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64I                 |                |         sw | rv64i_sw_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cp_mem_unaligned | Memory unaligned access | DV Un-privileged Basic
-| RV64I                 |                |        xor | rv64i_xor_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs2 | RS2 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs2_sign | RS2 (GPR) sign of value | Compliance Basic
-|                       |                |            |             |  cr_rs1_rs2 | Cross coverage of RS1 sign and RS2 sign | Compliance Basic
-|                       |                |            |             | cmp_rs1_rs2_eq | Compare RS1 and RS2 register assignment | Compliance Extended
-|                       |                |            |             | cmp_rs1_rs2_eqval | Compare RS1 and RS2 register values | Compliance Extended
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs2_toggle | RS2 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cp_rs2_maxvals | RS2 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eq | RD and RS2 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs2_eqval | Compare RD and RS2 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_rs2 | Compare register assignment | DV Un-privileged Basic
-|                       |                |            |             | cp_gpr_hazard |  GPR Hazard | DV Un-privileged Basic
-| RV64I                 |                |       xori | rv64i_xori_cg | cp_asm_count | Number of times instruction is executed | Compliance Basic
-|                       |                |            |             |       cp_rd | RD (GPR) register assignment | Compliance Basic
-|                       |                |            |             |  cp_rd_sign | RD (GPR) sign of value | Compliance Basic
-|                       |                |            |             |      cp_rs1 | RS1 (GPR) register assignment | Compliance Basic
-|                       |                |            |             | cp_rs1_sign | RS1 (GPR) sign of value | Compliance Basic
-|                       |                |            |             | cp_imm_ones_zeros | Immediate value ones and zeros | Compliance Basic
-|                       |                |            |             | cp_imm_sign | Immediate value sign | Compliance Basic
-|                       |                |            |             |  cr_rs1_imm | Cross coverage of RS1 sign and Imm sign | Compliance Basic
-|                       |                |            |             | cp_rd_toggle | RD Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rs1_toggle | RS1 Toggle bits | Compliance Extended
-|                       |                |            |             | cp_rd_maxvals | RD Max values | Compliance Extended
-|                       |                |            |             | cp_rs1_maxvals | RS1 Max values | Compliance Extended
-|                       |                |            |             | cmp_rd_rs1_eq | RD and RS1 register (assignment) WAR Hazard | DV Un-privileged Basic
-|                       |                |            |             | cmp_rd_rs1_eqval | Compare RD and RS1 register values | DV Un-privileged Basic
-|                       |                |            |             |  cmp_rd_rs1 | Compare register assignment | DV Un-privileged Basic
+Covertypes available in this extension:
+    ASM_COUNT        - [BASIC] Number of times instruction executed
+    INST_ILLEGAL     - [BASIC] If instruction is not implemented in this configuration, check that exception is being hit
+    REG_ASSIGN       - [BASIC] All legal register assignments
+    REG_VALUE_SIGN   - [BASIC] Check if register value is pos/neg/zero
+    IMM_VALUE        - [BASIC] Check values for immediate
+
+    REG_COMPARE      - [EXTENDED] Register assignments using same register
+    REG_VALUE        - [EXTENDED] Check significant values for each register
+    REG_HAZARD       - [EXTENDED] Check for possible register hazards
+
+    REG_VALUE_TOGGLE - [DV] Check for each bit toggling in each register
+    MEM_ALIGNED      - [DV] For load/store, check if memory is aligned
+
+
+| Extension            | Covergroup           |  Coverpoint                    |  Type                | Name                 |  Description            
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+| RV64I                | addi_cg              |                                | instruction          | addi                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | ori_cg               |                                | instruction          | ori                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | andi_cg              |                                | instruction          | andi                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | lui_cg               |                                | instruction          | lui                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | auipc_cg             |                                | instruction          | auipc                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | jal_cg               |                                | instruction          | jal                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | jalr_cg              |                                | instruction          | jalr                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | beq_cg               |                                | instruction          | beq                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | bne_cg               |                                | instruction          | bne                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | blt_cg               |                                | instruction          | blt                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | bge_cg               |                                | instruction          | bge                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | bltu_cg              |                                | instruction          | bltu                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | bgeu_cg              |                                | instruction          | bgeu                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | lb_cg                |                                | instruction          | lb                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | lh_cg                |                                | instruction          | lh                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | lw_cg                |                                | instruction          | lw                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | lbu_cg               |                                | instruction          | lbu                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | lhu_cg               |                                | instruction          | lhu                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sb_cg                |                                | instruction          | sb                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sh_cg                |                                | instruction          | sh                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sw_cg                |                                | instruction          | sw                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | slti_cg              |                                | instruction          | slti                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check if compare was True or False       
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sltiu_cg             |                                | instruction          | sltiu                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check if compare was True or False       
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | xori_cg              |                                | instruction          | xori                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | slli_cg              |                                | instruction          | slli                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | srli_cg              |                                | instruction          | srli                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | srai_cg              |                                | instruction          | srai                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | add_cg               |                                | instruction          | add                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sub_cg               |                                | instruction          | sub                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sll_cg               |                                | instruction          | sll                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | slt_cg               |                                | instruction          | slt                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check if compare was True or False       
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sltu_cg              |                                | instruction          | sltu                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check if compare was True or False       
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | xor_cg               |                                | instruction          | xor                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | srl_cg               |                                | instruction          | srl                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sra_cg               |                                | instruction          | sra                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | or_cg                |                                | instruction          | or                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | and_cg               |                                | instruction          | and                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | fence_cg             |                                | instruction          | fence                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | nop_cg               |                                | instruction          | nop                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | addiw_cg             |                                | instruction          | addiw                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | slliw_cg             |                                | instruction          | slliw                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | srliw_cg             |                                | instruction          | srliw                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sraiw_cg             |                                | instruction          | sraiw                |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | addw_cg              |                                | instruction          | addw                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | subw_cg              |                                | instruction          | subw                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sllw_cg              |                                | instruction          | sllw                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | srlw_cg              |                                | instruction          | srlw                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sraw_cg              |                                | instruction          | sraw                 |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_rs2_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs2_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs1_sign                    | REG_VALUE_SIGN       | rs1                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check significant values for each register 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | lwu_cg               |                                | instruction          | lwu                  |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | ld_cg                |                                | instruction          | ld                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rd_reg_assign               | REG_ASSIGN           | rd                   | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rd_rs1_compare              | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rd_rs1_compare              | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rd_sign                     | REG_VALUE_SIGN       | rd                   | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rd_value                    | REG_VALUE            | rd                   | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rd_toggle                   | REG_VALUE_TOGGLE     | rd                   | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| RV64I                | sd_cg                |                                | instruction          | sd                   |                                          
+|                      |                      | cp_asm_count                   | ASM_COUNT            |                      | Number of times instruction executed     
+|                      |                      | cp_illegal_inst                | INST_ILLEGAL         |                      | If instruction is not implemented in this configuration, check that exception is being hit 
+|                      |                      | cp_rs2_reg_assign              | REG_ASSIGN           | rs2                  | All legal register assignments           
+|                      |                      | cp_rs1_reg_assign              | REG_ASSIGN           | rs1                  | All legal register assignments           
+|                      |                      | cp_rs1_rs2_compare             | REG_COMPARE          |                      | Register assignments using same register 
+|                      |                      | cr_rs1_rs2_compare             | REG_COMPARE          |                      | Cross coverage to check for each register 
+|                      |                      | cp_rs2_sign                    | REG_VALUE_SIGN       | rs2                  | Check if register value is pos/neg/zero  
+|                      |                      | cp_imm_value                   | IMM_VALUE            | imm                  | Check values for immediate               
+|                      |                      | cp_rs2_value                   | REG_VALUE            | rs2                  | Check significant values for each register 
+|                      |                      | cp_rs1_value                   | REG_VALUE            | rs1                  | Check address value                      
+|                      |                      | cp_mem_aligned                 | MEM_ALIGNED          |                      | For load/store, check if memory is aligned 
+|                      |                      | cp_rs2_toggle                  | REG_VALUE_TOGGLE     | rs2                  | Check for each bit toggling in each register 
+|                      |                      | cp_rs1_toggle                  | REG_VALUE_TOGGLE     | rs1                  | Check for each bit toggling in each register 
+|                      |                      | cp_reg_hazards                 | REG_HAZARD           |                      | Check for possible register hazards      
+|                      |                      |                                |                      |                      |                                          
+| -------------------- | -------------------- | ------------------------------ | -------------------- | -------------------- | ---------------------------
+
 
 
